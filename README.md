@@ -10,25 +10,23 @@
 
 ## クイックスタート
 
-### 1. クローン
-
 ```bash
 git clone https://github.com/（ユーザー名）/spec-driven-dev.git
 cd spec-driven-dev
+./setup.sh
 ```
 
-### 2. グローバル設定をコピー
+`setup.sh` が以下を自動で行う:
+- `templates/global/CLAUDE.md` → `~/.claude/CLAUDE.md` にコピー
+- `.claude/commands/` のスキルを `~/.claude/commands/` にコピー
 
-```bash
-cp templates/global/CLAUDE.md ~/.claude/CLAUDE.md
-```
+完了後、`claude` を起動すれば `/commit` `/reflect` がすぐ動く。
 
-`~/.claude/CLAUDE.md` はすべてのプロジェクトに適用されるグローバル設定。
-言語・コーディング規約・Git 規約などを自分に合わせて編集する。
+---
 
-### 3. プロジェクトにテンプレートをコピー
+## プロジェクトテンプレートを使う
 
-用途に合ったカテゴリを選ぶ:
+新しいプロジェクトを始めるとき、用途に合ったテンプレートをコピーする:
 
 ```bash
 # 検証・PoC（壊していい）
@@ -44,36 +42,27 @@ cp templates/project/tools/CLAUDE.md ~/dev/tools/your-tool/CLAUDE.md
 cp templates/project/knowledge/CLAUDE.md ~/knowledge/CLAUDE.md
 ```
 
-### 4. スラッシュコマンドをコピー（任意）
-
-```bash
-mkdir -p ~/.claude/commands
-cp templates/skills/commit.md ~/.claude/commands/commit.md
-cp templates/skills/reflect.md ~/.claude/commands/reflect.md
-```
-
-コピー後、Claude Code 内で `/commit` `/reflect` と入力すると動く。
-
 ---
 
 ## ファイル構成
 
 ```
 spec-driven-dev/
+├── setup.sh                         # セットアップスクリプト（最初に1回実行）
+├── .claude/commands/                # スラッシュコマンド（クローン直後から動く）
+│   ├── commit.md                    # /commit
+│   ├── reflect.md                   # /reflect
+│   └── _template.md                 # 自作スキル用ブランク
 ├── templates/
 │   ├── global/
-│   │   └── CLAUDE.md          # ~/.claude/CLAUDE.md 向け（全プロジェクト共通）
-│   ├── project/
-│   │   ├── proto/CLAUDE.md    # 検証・PoC向け
-│   │   ├── prod/CLAUDE.md     # 本番サービス向け
-│   │   ├── tools/CLAUDE.md    # 自動化スクリプト向け
-│   │   └── knowledge/CLAUDE.md # 知識管理リポジトリ向け
-│   └── skills/
-│       ├── commit.md           # /commit スキル
-│       ├── reflect.md          # /reflect スキル
-│       └── _template.md        # 自作スキル用ブランク
+│   │   └── CLAUDE.md               # ~/.claude/CLAUDE.md 向け（全プロジェクト共通）
+│   └── project/
+│       ├── proto/CLAUDE.md          # 検証・PoC向け
+│       ├── prod/CLAUDE.md           # 本番サービス向け
+│       ├── tools/CLAUDE.md          # 自動化スクリプト向け
+│       └── knowledge/CLAUDE.md      # 知識管理リポジトリ向け
 └── docs/
-    └── why.md                  # 設計思想
+    └── why.md                       # 設計思想
 ```
 
 ## カテゴリの使い分け
